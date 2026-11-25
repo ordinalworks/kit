@@ -26,6 +26,7 @@
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && cp src/*.css dist/",
+    "dev": "vite",
     "prepack": "pnpm build",
     "release": "pnpm test && pnpm typecheck && npm version",
     "test": "vitest run",
