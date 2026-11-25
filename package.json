@@ -28,6 +28,10 @@
       "default": "./dist/embed.js"
     },
     "./embed.css": "./dist/embed.css",
+    "./format": {
+      "types": "./dist/format.d.ts",
+      "default": "./dist/format.js"
+    },
     "./oxlint": {
       "types": "./config/oxlint.d.ts",
       "default": "./config/oxlint.js"

@@ -40,6 +40,15 @@ Base embed styles: an `ow-embed` container, grid layout, site font and colours, 
 
 The colour palette and site tokens (colours, type sizes, weights, easing, layout), shared by the site and every project. Fonts come from the site.
 
+## Format
+
+```ts
+import { millions, pounds } from "@ordinalworks/kit/format"
+
+pounds(225000) // £225,000
+millions(118420) // £118.4bn, from £m
+```
+
 ### Project config
 
 ```ts
