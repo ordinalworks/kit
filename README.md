@@ -25,13 +25,21 @@ embed("who-profits", mount)
 
 Calls `mount(root)` for each `[data-ow-embed="who-profits"]` container and shows a message if it fails.
 
+## Tokens
+
+```css
+@import "@ordinalworks/kit/palette.css";
+@import "@ordinalworks/kit/tokens.css";
+```
+
+The colour palette and site tokens (colours, type sizes, weights, easing, layout), shared by the site and every project. Fonts come from the site.
+
 ### Project config
 
 ```ts
 // vite.config.ts
 export { default } from "@ordinalworks/kit/vite"
 ```
-
 
 ```ts
 // oxlint.config.ts

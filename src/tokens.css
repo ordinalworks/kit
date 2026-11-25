@@ -1,0 +1,71 @@
+:root {
+  color-scheme: light dark;
+
+  --ow-neutral-0: #fffdfd;
+  --ow-neutral-50: #f9f7f6;
+  --ow-neutral-100: #efeae9;
+  --ow-neutral-200: #dfd9d9;
+  --ow-neutral-300: #c3bcbb;
+  --ow-neutral-400: #a59c9c;
+  --ow-neutral-500: #877e7d;
+  --ow-neutral-600: #6a6160;
+  --ow-neutral-700: #4c4646;
+  --ow-neutral-800: #322c2c;
+  --ow-neutral-900: #1f1a1a;
+  --ow-neutral-950: #151212;
+
+  /* Brand pink: fuchsia-500 with 20% amber-500, #ff2bc4 */
+  --ow-brand: oklch(68.7% 0.274 343.7);
+  /* Deeper brand pink for text on light, #ca1b98 */
+  --ow-brand-deep: oklch(57% 0.23 343.7);
+
+  --ow-orange-50: #fff5f1;
+  --ow-orange-100: #fee6db;
+  --ow-orange-200: #ffcfb9;
+  --ow-orange-300: #f99f77;
+  --ow-orange-400: #ed7c45;
+  --ow-orange-500: #c05415;
+  --ow-orange-600: #a44201;
+  --ow-orange-700: #792f00;
+  --ow-orange-800: #511d00;
+  --ow-orange-900: #340f00;
+  --ow-orange-950: #250a00;
+
+  /* Semantic colours */
+  --ow-theme-bg: light-dark(var(--ow-neutral-50), var(--ow-neutral-950));
+  --ow-theme-raised: light-dark(var(--ow-neutral-0), var(--ow-neutral-900));
+  --ow-theme-ink: light-dark(var(--ow-neutral-900), var(--ow-neutral-100));
+  --ow-theme-muted: light-dark(var(--ow-neutral-600), var(--ow-neutral-400));
+  --ow-theme-rule: light-dark(var(--ow-neutral-200), var(--ow-neutral-800));
+  --ow-theme-accent: light-dark(var(--ow-brand-deep), var(--ow-brand));
+  --ow-gradient: linear-gradient(in oklch 45deg, var(--ow-fuchsia-500), var(--ow-amber-500));
+
+  /* Type sizes */
+  --ow-text-xs: 0.75rem;
+  --ow-text-sm: 0.875rem;
+  --ow-text-md: 1rem;
+  --ow-text-lg: 1.25rem;
+  --ow-text-xl: 1.5rem;
+  --ow-text-2xl: clamp(1.75rem, 1.2rem + 2vw, 2.25rem);
+  --ow-text-3xl: clamp(2.75rem, 1.5rem + 5vw, 5.5rem);
+
+  /* Font weights */
+  --ow-weight-medium: 500;
+  --ow-weight-semibold: 650;
+  --ow-weight-heavy: 750;
+
+  /* Motion */
+  --ow-ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+
+  /* Layout */
+  --ow-page-width: 80rem;
+  --ow-prose-width: 40rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

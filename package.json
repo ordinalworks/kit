@@ -21,6 +21,8 @@
       "default": "./dist/tooltip.js"
     },
     "./tooltip.css": "./dist/tooltip.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./palette.css": "./dist/palette.css",
     "./embed": {
       "types": "./dist/embed.d.ts",
       "default": "./dist/embed.js"
