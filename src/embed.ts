@@ -9,3 +9,5 @@ export function embed(graphic: string, mount: (root: HTMLElement) => void | Prom
       })
   }
 }
+
+export const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches

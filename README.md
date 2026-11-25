@@ -23,7 +23,13 @@ import { embed } from "@ordinalworks/kit/embed"
 embed("who-profits", mount)
 ```
 
-Calls `mount(root)` for each `[data-ow-embed="who-profits"]` container and shows a message if it fails.
+Calls `mount(root)` for each `[data-ow-embed="who-profits"]` container and shows a message if it fails. Also exports `reducedMotion()`.
+
+```ts
+import "@ordinalworks/kit/embed.css"
+```
+
+Base embed styles: an `ow-embed` container, grid layout, site font and colours, a fade in on `data-ready`, `ow-fade` and `ow-rise` keyframes and `.ow-nowrap`.
 
 ## Tokens
 

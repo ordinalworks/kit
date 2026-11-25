@@ -27,6 +27,7 @@
       "types": "./dist/embed.d.ts",
       "default": "./dist/embed.js"
     },
+    "./embed.css": "./dist/embed.css",
     "./oxlint": {
       "types": "./config/oxlint.d.ts",
       "default": "./config/oxlint.js"

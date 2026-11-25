@@ -1,0 +1,38 @@
+:where([data-ow-embed]) {
+  container: ow-embed / inline-size;
+  display: grid;
+  gap: 1.25rem;
+  font-family: var(--ow-font-sans);
+  color: var(--ow-theme-ink);
+  opacity: 0;
+
+  > * {
+    min-width: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+/* Fades in once mounted */
+:where([data-ow-embed][data-ready]) {
+  opacity: 1;
+  animation: ow-fade 400ms ease-out backwards;
+}
+
+:where([data-ow-embed]) .ow-nowrap {
+  white-space: nowrap;
+}
+
+@keyframes ow-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ow-rise {
+  from {
+    translate: 0 0.5rem;
+  }
+}
