@@ -11,6 +11,16 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./tooltip": {
+      "types": "./dist/tooltip.d.ts",
+      "default": "./dist/tooltip.js"
+    },
+    "./tooltip.css": "./dist/tooltip.css"
+  },
   "publishConfig": {
     "access": "public"
   },

@@ -6,6 +6,15 @@ Shared helpers for [Ordinal Works](https://ordinal.works) graphics.
 pnpm add @ordinalworks/kit
 ```
 
+## Tooltip
+
+```ts
+import { tooltip } from "@ordinalworks/kit/tooltip"
+import "@ordinalworks/kit/tooltip.css"
+
+tooltip({ area, graphic, keyOf, fill, onChange })
+```
+
 ## Development
 
 - `pnpm test`, `pnpm typecheck`, `pnpm lint`.
