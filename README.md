@@ -31,6 +31,17 @@ import "@ordinalworks/kit/embed.css"
 
 Base embed styles: an `ow-embed` container, grid layout, site font and colours, a fade in on `data-ready`, `ow-fade` and `ow-rise` keyframes and `.ow-nowrap`.
 
+## Controls
+
+```ts
+import { slider } from "@ordinalworks/kit/controls"
+import "@ordinalworks/kit/controls.css"
+
+const update = slider(input) // keeps the filled track in step; call update() after setting the value in code
+```
+
+Markup for each control is in the playground.
+
 ## Tokens
 
 ```css

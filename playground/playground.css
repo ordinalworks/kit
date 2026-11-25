@@ -35,3 +35,23 @@ main {
     opacity: 0.35;
   }
 }
+
+.controls {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+
+  .ow-slider,
+  pre {
+    justify-self: stretch;
+  }
+
+  pre {
+    margin: 0 0 1.5rem;
+    padding: 0.75rem;
+    overflow-x: auto;
+    border-radius: 0.375rem;
+    background: var(--ow-theme-raised);
+    font-size: 0.75rem;
+  }
+}

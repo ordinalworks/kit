@@ -32,6 +32,11 @@
       "types": "./dist/format.d.ts",
       "default": "./dist/format.js"
     },
+    "./controls": {
+      "types": "./dist/controls.d.ts",
+      "default": "./dist/controls.js"
+    },
+    "./controls.css": "./dist/controls.css",
     "./oxlint": {
       "types": "./config/oxlint.d.ts",
       "default": "./config/oxlint.js"

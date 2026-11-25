@@ -1,6 +1,8 @@
+import { slider } from "../src/controls.ts"
+import "../src/tooltip.css"
 // Demos for each piece of the kit, built against the source
 import { tooltip } from "../src/tooltip.ts"
-import "../src/tooltip.css"
+import "../src/controls.css"
 
 const BARS = [
   { key: "a", label: "Alpha", value: 90 },
@@ -28,3 +30,29 @@ tooltip({
       element.toggleAttribute("data-dimmed", key !== null && element.dataset.key !== key)
   },
 })
+
+// Controls
+const controls = document.querySelector<HTMLElement>('[data-demo="controls"]')!
+
+/** Markup under each control, from the demo itself, before scripts change it */
+const dedent = (text: string) => {
+  const lines = text.split("\n")
+  const indent = Math.min(
+    ...lines
+      .slice(1)
+      .filter((line) => line.trim())
+      .map((line) => line.search(/\S/))
+  )
+  return lines.map((line, i) => (i ? line.slice(indent) : line)).join("\n")
+}
+for (const control of Array.from(controls.children)) {
+  const code = document.createElement("pre")
+  code.textContent = dedent(control.outerHTML)
+  control.after(code)
+}
+
+slider(controls.querySelector("input")!)
+const toggle = controls.querySelector<HTMLButtonElement>(".ow-switch")!
+toggle.addEventListener("click", () =>
+  toggle.setAttribute("aria-checked", String(toggle.getAttribute("aria-checked") !== "true"))
+)

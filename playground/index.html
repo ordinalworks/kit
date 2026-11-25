@@ -14,6 +14,28 @@
         <p>Hover or tap a bar, or tab to one. The gaps between rows shouldn't close it.</p>
         <div class="bars" data-demo="tooltip"></div>
       </section>
+      <section>
+        <h2>Controls</h2>
+        <div class="controls" data-demo="controls">
+          <label class="ow-select">
+            <span class="ow-label">View</span>
+            <span class="ow-select-box">
+              <select>
+                <option>Today</option>
+                <option>This week</option>
+                <option>2025</option>
+              </select>
+            </span>
+          </label>
+          <button type="button" class="ow-switch" role="switch" aria-checked="false">
+            <span class="ow-switch-track" aria-hidden="true"></span> Show extras
+          </button>
+          <div class="ow-slider">
+            <input type="range" min="0" max="10" value="10" aria-label="Period" />
+            <span class="ow-slider-ends"><span>Start</span><span>End</span></span>
+          </div>
+        </div>
+      </section>
     </main>
     <script type="module" src="./main.ts"></script>
   </body>
