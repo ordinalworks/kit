@@ -1,12 +1,12 @@
 # @ordinalworks/kit
 
-Shared helpers for [Ordinal Works](https://ordinal.works) graphics.
+Shared helpers for [Ordinal Works](https://ordinal.works) projects.
 
 ```sh
 pnpm add @ordinalworks/kit
 ```
 
-## Tooltip
+### Tooltip
 
 ```ts
 import { tooltip } from "@ordinalworks/kit/tooltip"
@@ -15,7 +15,23 @@ import "@ordinalworks/kit/tooltip.css"
 tooltip({ area, graphic, keyOf, fill, onChange })
 ```
 
-## Lint and format config
+### Embed
+
+```ts
+import { embed } from "@ordinalworks/kit/embed"
+
+embed("who-profits", mount)
+```
+
+Calls `mount(root)` for each `[data-ow-embed="who-profits"]` container and shows a message if it fails.
+
+### Project config
+
+```ts
+// vite.config.ts
+export { default } from "@ordinalworks/kit/vite"
+```
+
 
 ```ts
 // oxlint.config.ts
@@ -27,7 +43,7 @@ export { default } from "@ordinalworks/kit/oxlint"
 export { default } from "@ordinalworks/kit/oxfmt"
 ```
 
-## Development
+### Development
 
 - `pnpm dev` runs the playground.
 - `pnpm test`, `pnpm typecheck`, `pnpm lint`.
