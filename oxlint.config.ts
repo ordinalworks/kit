@@ -1,11 +1,4 @@
 import { defineConfig } from "oxlint"
+import base from "./config/oxlint.js"
 
-export default defineConfig({
-  plugins: ["typescript", "unicorn", "oxc", "import"],
-  categories: {
-    correctness: "error",
-  },
-  rules: {
-    "no-unused-vars": ["error", { argsIgnorePattern: "^_", ignoreRestSiblings: true }],
-  },
-})
+export default defineConfig(base)

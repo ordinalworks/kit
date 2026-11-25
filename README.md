@@ -15,6 +15,18 @@ import "@ordinalworks/kit/tooltip.css"
 tooltip({ area, graphic, keyOf, fill, onChange })
 ```
 
+## Lint and format config
+
+```ts
+// oxlint.config.ts
+export { default } from "@ordinalworks/kit/oxlint"
+```
+
+```ts
+// oxfmt.config.ts
+export { default } from "@ordinalworks/kit/oxfmt"
+```
+
 ## Development
 
 - `pnpm dev` runs the playground.

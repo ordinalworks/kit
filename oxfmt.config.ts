@@ -1,7 +1,4 @@
 import { defineConfig } from "oxfmt"
+import base from "./config/oxfmt.js"
 
-export default defineConfig({
-  trailingComma: "es5",
-  semi: false,
-  sortImports: { newlinesBetween: false },
-})
+export default defineConfig(base)
