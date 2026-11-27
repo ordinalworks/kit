@@ -7,9 +7,13 @@
     "type": "git",
     "url": "git+https://github.com/ordinalworks/kit.git"
   },
+  "bin": {
+    "copy-to-www": "bin/copy-to-www.js"
+  },
   "files": [
     "dist",
-    "config"
+    "config",
+    "bin"
   ],
   "type": "module",
   "sideEffects": [

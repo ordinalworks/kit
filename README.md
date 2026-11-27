@@ -31,7 +31,7 @@ import "@ordinalworks/kit/embed.css"
 
 Base embed styles: an `ow-embed` container, grid layout, site font and colours, a fade in on `data-ready`, `ow-fade` and `ow-rise` keyframes and `.ow-nowrap`.
 
-## Controls
+### Controls
 
 ```ts
 import { slider } from "@ordinalworks/kit/controls"
@@ -42,7 +42,7 @@ const update = slider(input) // keeps the filled track in step; call update() af
 
 Markup for each control is in the playground.
 
-## Tokens
+### Tokens
 
 ```css
 @import "@ordinalworks/kit/palette.css";
@@ -51,7 +51,7 @@ Markup for each control is in the playground.
 
 The colour palette and site tokens (colours, type sizes, weights, easing, layout), shared by the site and every project. Fonts come from the site.
 
-## Format
+### Format
 
 ```ts
 import { millions, pounds } from "@ordinalworks/kit/format"
@@ -60,7 +60,7 @@ pounds(225000) // £225,000
 millions(118420) // £118.4bn, from £m
 ```
 
-## Bars
+### Bars
 
 ```ts
 import { bars } from "@ordinalworks/kit/bars"
@@ -86,6 +86,15 @@ export { default } from "@ordinalworks/kit/oxlint"
 // oxfmt.config.ts
 export { default } from "@ordinalworks/kit/oxfmt"
 ```
+
+### Site copy
+
+```json
+"scripts": { "site": "pnpm app && copy-to-www" },
+"ordinalworks": { "entry": "where-your-energy-bill-goes" }
+```
+
+`copy-to-www` copies `dist/` to `www/public/p/<package name>/` and `site/` to `www/src/projects/<entry>/`. Pipeline scripts write thumbnails, chart data and sources into `site/`, laid out like the www entry. The entry defaults to the package name.
 
 ### Development
 
