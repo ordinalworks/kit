@@ -32,6 +32,10 @@
       "types": "./dist/format.d.ts",
       "default": "./dist/format.js"
     },
+    "./bars": {
+      "types": "./dist/bars.d.ts",
+      "default": "./dist/bars.js"
+    },
     "./controls": {
       "types": "./dist/controls.d.ts",
       "default": "./dist/controls.js"

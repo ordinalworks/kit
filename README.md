@@ -60,6 +60,16 @@ pounds(225000) // £225,000
 millions(118420) // £118.4bn, from £m
 ```
 
+## Bars
+
+```ts
+import { bars } from "@ordinalworks/kit/bars"
+
+writeFileSync("out/profits.json", JSON.stringify(bars(title, list, { key }), null, 2))
+```
+
+Bar chart data for the site's Bars component, from pipeline scripts. Values are £m unless `format` is given.
+
 ### Project config
 
 ```ts
