@@ -94,7 +94,7 @@ export { default } from "@ordinalworks/kit/oxfmt"
 "ordinalworks": { "entry": "where-your-energy-bill-goes" }
 ```
 
-`copy-to-www` copies `dist/` to `www/public/p/<package name>/` and `site/` to `www/src/projects/<entry>/`. Pipeline scripts write thumbnails, chart data and sources into `site/`, laid out like the www entry. The entry defaults to the package name.
+`copy-to-www` copies `dist/` to `www/public/p/<package name>/` and `www/` to `www/src/projects/<entry>/`. Pipeline scripts write thumbnails, chart data and sources into the project's `www/`, laid out like the www entry, and the project commits them. The entry defaults to the package name.
 
 ### Development
 

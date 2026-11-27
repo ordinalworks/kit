@@ -8,7 +8,7 @@ const entry = ordinalworks?.entry ?? name
 
 for (const [from, to] of [
   ["dist", `${WWW}/public/p/${name}`],
-  ["site", `${WWW}/src/projects/${entry}`],
+  ["www", `${WWW}/src/projects/${entry}`],
 ]) {
   if (!existsSync(from)) continue
   cpSync(from, to, { recursive: true })
