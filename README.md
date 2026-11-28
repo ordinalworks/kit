@@ -89,7 +89,17 @@ export { default } from "@ordinalworks/kit/oxlint"
 export { default } from "@ordinalworks/kit/oxfmt"
 ```
 
-### Site copy
+### Flags
+
+```ts
+import { flagUrl } from "@ordinalworks/kit/flags"
+
+flagUrl("gb") // https://ordinal.works/assets/flags/gb.svg
+```
+
+Flags come from the assets repo, served from `ordinal.works/assets/flags/`.
+
+## Site copy
 
 ```json
 "scripts": { "site": "pnpm app && copy-to-www" },

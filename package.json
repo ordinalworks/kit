@@ -40,6 +40,10 @@
       "types": "./dist/bars.d.ts",
       "default": "./dist/bars.js"
     },
+    "./flags": {
+      "types": "./dist/flags.d.ts",
+      "default": "./dist/flags.js"
+    },
     "./controls": {
       "types": "./dist/controls.d.ts",
       "default": "./dist/controls.js"
