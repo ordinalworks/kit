@@ -89,7 +89,29 @@ export { default } from "@ordinalworks/kit/oxlint"
 export { default } from "@ordinalworks/kit/oxfmt"
 ```
 
-### Flags
+#### Data
+
+```ts
+import {
+  fetchOk,
+  readCsv,
+  renderThumbnails,
+  toCsv,
+  writeJson,
+  writeSources,
+} from "@ordinalworks/kit/data"
+```
+
+For pipeline scripts, in Node only. Files are `URL`s, such as `new URL("../www/sources.yaml", import.meta.url)`, and folders are made as needed.
+
+- `readCsv` and `parseCsv`: CSV with quoted fields
+- `toCsv`: unquoted CSV
+- `writeJson`: indented, or `{ compact: true }` for embed data
+- `writeSources`: `sources.yaml` for a www entry
+- `fetchOk`: throws on an error status
+- `renderThumbnails`: writes SVGs and renders PNGs with ImageMagick
+
+## Flags
 
 ```ts
 import { flagUrl } from "@ordinalworks/kit/flags"
