@@ -26,7 +26,7 @@ const minus = (text: string) => text.replace("-", MINUS)
 /** Whole pounds: £1,235 */
 export const pounds = (n: number) => minus(POUNDS.format(n))
 
-/** A £m figure as £bn to one decimal, or whole £m (one decimal under £10m); `aligned` keeps a trailing .0 in £bn */
+/** A £m figure as £bn to one decimal, or whole £m (one decimal under £10m). `aligned` keeps a trailing .0 in £bn */
 export function millions(m: number, { aligned = false } = {}) {
   const size = Math.abs(m)
   const format = size >= 1000 ? (aligned ? BN_ALIGNED : BN) : size < 10 ? SMALL : WHOLE

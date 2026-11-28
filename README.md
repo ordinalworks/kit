@@ -70,7 +70,7 @@ import { bars } from "@ordinalworks/kit/bars"
 writeFileSync("out/profits.json", JSON.stringify(bars(title, list, { key }), null, 2))
 ```
 
-Bar chart data for the site's Bars component, from pipeline scripts. Values are £m unless `format` is given.
+Bar chart data for the Bars component in www, from pipeline scripts. Values are £m unless `format` is given.
 
 ### Project config
 
@@ -89,7 +89,7 @@ export { default } from "@ordinalworks/kit/oxlint"
 export { default } from "@ordinalworks/kit/oxfmt"
 ```
 
-#### Data
+### Data
 
 ```ts
 import {
@@ -128,7 +128,7 @@ Flags come from the assets repo, served from `ordinal.works/assets/flags/`.
 "ordinalworks": { "entry": "where-your-energy-bill-goes" }
 ```
 
-`copy-to-www` copies `dist/` to `www/public/p/<package name>/` and `www/` to `www/src/projects/<entry>/`. Pipeline scripts write thumbnails, chart data and sources into the project's `www/`, laid out like the www entry, and the project commits them. The entry defaults to the package name.
+`copy-to-www` copies `dist/` to `www/public/p/<package name>/` and `www/` to `www/src/projects/<entry>/`. Pipeline scripts write thumbnails, chart data and sources into the project `www/` folder, laid out like the www entry, and the project commits them. The entry defaults to the package name.
 
 ### Development
 

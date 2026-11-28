@@ -83,7 +83,7 @@
   }
 }
 
-/* Slider; slider() fills the track */
+/* Slider. slider() fills the track */
 .ow-slider {
   display: grid;
   gap: 0.375rem;

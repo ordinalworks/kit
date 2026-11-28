@@ -1,4 +1,4 @@
-/* Tooltip frame; content styles belong to each graphic, scoped by [data-ow-tip] */
+/* Tooltip frame. Content styles belong to each graphic, scoped by [data-ow-tip] */
 .ow-tip {
   position: fixed;
   z-index: 2;
