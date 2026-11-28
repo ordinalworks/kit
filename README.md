@@ -15,6 +15,8 @@ import "@ordinalworks/kit/tooltip.css"
 tooltip({ area, graphic, keyOf, fill, onChange })
 ```
 
+An `<hr>` in the tooltip draws a keyline across its full width.
+
 ### Embed
 
 ```ts

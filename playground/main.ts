@@ -23,7 +23,7 @@ tooltip({
   keyOf: (target) => (target as Element | null)?.closest<HTMLElement>(".bar")?.dataset.key ?? null,
   fill: (tip, key) => {
     const bar = BARS.find((b) => b.key === key)!
-    tip.innerHTML = `<strong>${bar.label}</strong><br />${bar.value}`
+    tip.innerHTML = `<strong>${bar.label}</strong><hr />${bar.value}`
   },
   onChange: (key) => {
     for (const element of area.querySelectorAll<HTMLElement>(".bar"))
