@@ -38,6 +38,22 @@ describe("bars", () => {
     expect([loss.size, loss.parts[0].size]).toEqual([0, 1])
   })
 
+  it("draws signed bars either side of a zero line", () => {
+    const signed = bars(
+      "T",
+      [
+        { label: "A", value: 75, parts: [{ value: 75, colour: "rose-500" }] },
+        { label: "B", value: -25, parts: [{ value: -25, colour: "rose-500" }] },
+      ],
+      { signed: true }
+    ).bars
+    expect(signed.map((bar) => [bar.start, bar.size])).toEqual([
+      [0.25, 0.75],
+      [0, 0.25],
+    ])
+    expect(signed[1].parts[0].size).toBe(1)
+  })
+
   it("adds a key only when given", () => {
     expect(bars("T", LIST)).not.toHaveProperty("key")
     expect(bars("T", LIST, { key: [{ label: "K", colour: "rose-500" }] }).key).toHaveLength(1)
