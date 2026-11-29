@@ -109,7 +109,7 @@ For pipeline scripts, in Node only. Files are `URL`s, such as `new URL("../www/s
 - `writeJson`: indented, or `{ compact: true }` for embed data
 - `writeSources`: `sources.yaml` for a www entry
 - `fetchOk`: throws on an error status
-- `renderThumbnails`: writes SVGs and renders PNGs with ImageMagick
+- `renderThumbnails`: writes SVGs and renders WebP (lossless, transparent) and PNG (on white) with ImageMagick
 
 ## Flags
 

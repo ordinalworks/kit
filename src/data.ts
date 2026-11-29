@@ -79,7 +79,13 @@ export interface Thumbnail {
   inset: number
 }
 
-/** SVG as drawn. PNG through ImageMagick, with no timestamp so reruns match */
+/** Raster options by format: WebP lossless on a transparent background, PNG on white */
+const RASTER: Record<string, string[]> = {
+  webp: ["-background", "none", "svg:-", "-define", "webp:lossless=true"],
+  png: ["-background", "white", "svg:-", "-depth", "8", "-define", "png:exclude-chunks=date,time"],
+}
+
+/** SVG as drawn. WebP and PNG through ImageMagick, with no timestamp so reruns match */
 export function renderThumbnails(
   dir: URL,
   thumbnails: Thumbnail[],
@@ -89,21 +95,10 @@ export function renderThumbnails(
   for (const thumbnail of thumbnails) {
     const out = new URL(thumbnail.file, dir)
     const svg = draw(thumbnail)
-    if (thumbnail.file.endsWith(".svg")) writeFileSync(out, svg + "\n")
-    else
-      execFileSync(
-        "magick",
-        [
-          "-background",
-          "white",
-          "svg:-",
-          "-depth",
-          "8",
-          "-define",
-          "png:exclude-chunks=date,time",
-          fileURLToPath(out),
-        ],
-        { input: svg }
-      )
+    const format = thumbnail.file.split(".").at(-1)!
+    if (format === "svg") writeFileSync(out, svg + "\n")
+    else if (RASTER[format])
+      execFileSync("magick", [...RASTER[format], fileURLToPath(out)], { input: svg })
+    else throw new Error(`Cannot render ${thumbnail.file}: use .svg, .webp or .png`)
   }
 }
