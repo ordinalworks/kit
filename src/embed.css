@@ -4,7 +4,6 @@
   gap: 1.25rem;
   font-family: var(--ow-font-sans);
   color: var(--ow-theme-ink);
-  opacity: 0;
 
   > * {
     min-width: 0;
@@ -12,6 +11,26 @@
 
   p {
     margin: 0;
+  }
+}
+
+:where([data-ow-embed]:not([data-ready], :empty)) {
+  opacity: 0;
+}
+
+:where([data-ow-embed]:empty)::after {
+  content: "";
+  place-self: center;
+  width: 1.5rem;
+  aspect-ratio: 1;
+  border: 4px solid var(--ow-theme-rule);
+  border-top-color: var(--ow-theme-accent);
+  border-radius: 50%;
+  animation:
+    ow-fade 300ms 400ms backwards,
+    ow-spin 800ms linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: ow-fade 300ms 400ms backwards;
   }
 }
 
@@ -28,6 +47,12 @@
 @keyframes ow-fade {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes ow-spin {
+  to {
+    rotate: 1turn;
   }
 }
 

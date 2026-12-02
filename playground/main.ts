@@ -1,8 +1,10 @@
 import { slider } from "../src/controls.ts"
 import "../src/tooltip.css"
+import { embed } from "../src/embed.ts"
+import "../src/controls.css"
 // Demos for each piece of the kit, built against the source
 import { tooltip } from "../src/tooltip.ts"
-import "../src/controls.css"
+import "../src/embed.css"
 
 const BARS = [
   { key: "a", label: "Alpha", value: 90 },
@@ -56,3 +58,21 @@ const toggle = controls.querySelector<HTMLButtonElement>(".ow-switch")!
 toggle.addEventListener("click", () =>
   toggle.setAttribute("aria-checked", String(toggle.getAttribute("aria-checked") !== "true"))
 )
+
+// Loading: mounts after a fake slow fetch
+const FAKE_DELAY = 2000
+
+const mountLoading = async (root: HTMLElement) => {
+  await new Promise((resolve) => setTimeout(resolve, FAKE_DELAY))
+  root.innerHTML = "<p>Loaded.</p>"
+  root.toggleAttribute("data-ready", true)
+}
+
+embed("loading", mountLoading)
+
+document.querySelector('[data-demo="reload"]')!.addEventListener("click", () => {
+  const root = document.querySelector<HTMLElement>('[data-ow-embed="loading"]')!
+  root.replaceChildren()
+  root.removeAttribute("data-ready")
+  embed("loading", mountLoading)
+})
