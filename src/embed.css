@@ -37,7 +37,7 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--ow-theme-muted);
-  animation: ow-fade 300ms 400ms backwards;
+  animation: ow-fade 150ms backwards;
 }
 
 :where([data-ow-embed]:empty)::after {
@@ -49,10 +49,10 @@
   border-top-color: var(--ow-theme-accent);
   border-radius: 50%;
   animation:
-    ow-fade 300ms 400ms backwards,
+    ow-fade 150ms backwards,
     ow-spin 800ms linear infinite;
   @media (prefers-reduced-motion: reduce) {
-    animation: ow-fade 300ms 400ms backwards;
+    animation: ow-fade 150ms backwards;
   }
 }
 
