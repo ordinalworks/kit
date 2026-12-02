@@ -1,4 +1,4 @@
 const FLAGS = "https://ordinal.works/assets/flags"
 
-/** A country flag, 4:3 SVG, by two-letter ISO code. Absolute, so local dev uses it too */
-export const flagUrl = (code: string) => `${FLAGS}/${code.toLowerCase()}.svg`
+export const flagUrl = (code: string, width: 32 | 64 = 64) =>
+  `${FLAGS}/${width}/${code.toLowerCase()}.webp`

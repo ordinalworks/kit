@@ -116,7 +116,8 @@ For pipeline scripts, in Node only. Files are `URL`s, such as `new URL("../www/s
 ```ts
 import { flagUrl } from "@ordinalworks/kit/flags"
 
-flagUrl("gb") // https://ordinal.works/assets/flags/gb.svg
+flagUrl("gb") // https://ordinal.works/assets/flags/64/gb.webp
+flagUrl("gb", 32) // 32px wide
 ```
 
 Flags come from the assets repo, served from `ordinal.works/assets/flags/`.

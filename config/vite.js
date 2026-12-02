@@ -10,5 +10,7 @@ export default {
       fileName: () => "main.js",
       cssFileName: "main",
     },
+    // Library mode keeps whitespace otherwise
+    rolldownOptions: { output: { minify: true } },
   },
 }
