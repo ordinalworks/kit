@@ -29,6 +29,10 @@ export const pounds = (n: number) => minus(POUNDS.format(n))
 /** A £m figure as £bn to one decimal, or whole £m (one decimal under £10m). `aligned` keeps a trailing .0 in £bn */
 export function millions(m: number, { aligned = false } = {}) {
   const size = Math.abs(m)
-  const format = size >= 1000 ? (aligned ? BN_ALIGNED : BN) : size < 10 ? SMALL : WHOLE
-  return minus(format.format(m * 1e6))
+  return minus(millionsFormat(size, aligned).format(m * 1e6))
+}
+
+function millionsFormat(size: number, aligned: boolean) {
+  if (size >= 1000) return aligned ? BN_ALIGNED : BN
+  return size < 10 ? SMALL : WHOLE
 }
