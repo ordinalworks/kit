@@ -59,3 +59,41 @@ main {
 .loading:empty {
   min-height: 12rem;
 }
+
+/* Sorted rows: placed by --i, sliding on change, bars growing in once */
+.rows {
+  position: relative;
+  height: calc(4 * 2.25rem);
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  position: absolute;
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  height: 2.25rem;
+  translate: 0 calc(var(--i, 0) * 2.25rem);
+  transition: translate 600ms ease-in-out;
+
+  &:focus-visible {
+    outline: 2px solid var(--ow-theme-ink);
+  }
+
+  i {
+    height: 1.5rem;
+    background: var(--ow-sky-300);
+    transform-origin: left;
+    animation: grow 800ms ease-out;
+  }
+}
+
+@keyframes grow {
+  from {
+    scale: 0 1;
+  }
+}

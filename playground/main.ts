@@ -1,6 +1,6 @@
 import { slider } from "../src/controls.ts"
 import "../src/tooltip.css"
-import { embed } from "../src/embed.ts"
+import { embed, rovingFocus } from "../src/embed.ts"
 import "../src/controls.css"
 // Demos for each piece of the kit, built against the source
 import { tooltip } from "../src/tooltip.ts"
@@ -31,6 +31,30 @@ tooltip({
     for (const element of area.querySelectorAll<HTMLElement>(".bar"))
       element.toggleAttribute("data-dimmed", key !== null && element.dataset.key !== key)
   },
+})
+
+// Sorted rows: they slide with CSS and keep their place in the page
+const list = document.querySelector<HTMLElement>('[data-demo="rows"]')!
+list.innerHTML = BARS.map(
+  ({ key, label, value }) =>
+    `<li class="row" data-key="${key}"><span>${label}</span><i style="width: ${value}%"></i></li>`
+).join("")
+const rowItems = [...list.querySelectorAll<HTMLElement>(".row")]
+let ascending = false
+const ranked = () =>
+  rowItems.toSorted(
+    (a, b) => Number(a.style.getPropertyValue("--i")) - Number(b.style.getPropertyValue("--i"))
+  )
+const place = () =>
+  BARS.toSorted((a, b) => (ascending ? a.value - b.value : b.value - a.value)).forEach((bar, i) =>
+    list.querySelector<HTMLElement>(`[data-key="${bar.key}"]`)!.style.setProperty("--i", String(i))
+  )
+place()
+const focus = rovingFocus(list, ranked)
+document.querySelector('[data-demo="sort"]')!.addEventListener("click", () => {
+  ascending = !ascending
+  place()
+  focus.refresh()
 })
 
 // Controls

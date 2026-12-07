@@ -24,21 +24,55 @@ export async function loadData<T>(root: HTMLElement, file = "data.json"): Promis
   return response.json()
 }
 
-/**
- * Puts items in the page in the order they are shown, once they have slid there, so Tab follows
- * the screen. Moving them straight away would cancel their CSS transitions. Keeps focus
- */
-export function reorder(list: HTMLElement, items: HTMLElement[], after: number) {
-  clearTimeout(timers.get(list))
-  timers.set(
-    list,
-    window.setTimeout(() => {
-      const focused = document.activeElement
-      list.append(...items)
-      if (focused instanceof HTMLElement && list.contains(focused))
-        focused.focus({ preventScroll: true })
-    }, after)
-  )
+/** Keys that move focus, and where to */
+const STEPS: Record<string, "next" | "previous" | "first" | "last"> = {
+  ArrowDown: "next",
+  ArrowRight: "next",
+  ArrowUp: "previous",
+  ArrowLeft: "previous",
+  Home: "first",
+  End: "last",
 }
 
-const timers = new WeakMap<HTMLElement, number>()
+/**
+ * One Tab stop for a list of items, with arrow keys, Home and End moving through them in the
+ * order they are shown (a roving tabindex). Items never move in the page, so their CSS
+ * transitions and animations are left alone. `shown` returns the visible items in screen order.
+ * Call refresh() after a re-sort or when items are added, removed or hidden
+ */
+export function rovingFocus(list: HTMLElement, shown: () => HTMLElement[]) {
+  /** The item Tab lands on: the last one focused, or the first shown */
+  let current: HTMLElement | null = null
+
+  function refresh() {
+    const items = shown()
+    if (!current || !items.includes(current)) current = items[0] ?? null
+    for (const child of list.children)
+      if (child instanceof HTMLElement) child.tabIndex = child === current ? 0 : -1
+  }
+
+  list.addEventListener("focusin", (event) => {
+    const item = shown().find((element) => element === event.target)
+    if (!item || item === current) return
+    current = item
+    refresh()
+  })
+
+  list.addEventListener("keydown", (event) => {
+    const step = STEPS[event.key]
+    const items = shown()
+    const at = items.indexOf(event.target as HTMLElement)
+    if (!step || at < 0) return
+    event.preventDefault()
+    const to = {
+      next: Math.min(at + 1, items.length - 1),
+      previous: Math.max(at - 1, 0),
+      first: 0,
+      last: items.length - 1,
+    }[step]
+    items[to].focus()
+  })
+
+  refresh()
+  return { refresh }
+}

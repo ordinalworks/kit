@@ -31,7 +31,7 @@ Calls `mount(root)` for each `[data-ow-embed="who-profits"]` container and shows
 
 - `html`, a template tag (`String.raw`) so HTML strings get highlighting and formatting
 - `loadData<T>(root)`, which fetches `data.json` from the folder www sets in `data-base`, or `/` on the dev server
-- `reorder(list, items, after)`, for charts that sort by sliding rows with CSS. Once the slide has run (`after` ms) it moves the items in the page to match, so Tab follows the screen. Moving them straight away cancels the transitions
+- `rovingFocus(list, shown)`, for charts with many focusable rows. The chart is one Tab stop; arrow keys, Home and End move through the rows in the order shown. Rows never move in the page, which would replay their animations. Call `refresh()` after a re-sort
 - `reducedMotion()`
 
 ```ts
