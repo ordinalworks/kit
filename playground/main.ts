@@ -54,7 +54,7 @@ for (const control of Array.from(controls.children)) {
 }
 
 slider(controls.querySelector("input")!)
-const toggle = controls.querySelector<HTMLButtonElement>(".ow-switch")!
+const toggle = controls.querySelector<HTMLButtonElement>(".vz-switch")!
 toggle.addEventListener("click", () =>
   toggle.setAttribute("aria-checked", String(toggle.getAttribute("aria-checked") !== "true"))
 )

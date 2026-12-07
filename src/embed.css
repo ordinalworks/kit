@@ -1,5 +1,5 @@
 :where([data-ow-embed]) {
-  container: ow-embed / inline-size;
+  container: vz-embed / inline-size;
   display: grid;
   gap: 1.25rem;
   font-family: var(--ow-font-sans);
@@ -37,7 +37,7 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--ow-theme-muted);
-  animation: ow-fade 150ms backwards;
+  animation: vz-fade 150ms backwards;
 }
 
 :where([data-ow-embed]:empty)::after {
@@ -49,36 +49,46 @@
   border-top-color: var(--ow-theme-accent);
   border-radius: 50%;
   animation:
-    ow-fade 150ms backwards,
-    ow-spin 800ms linear infinite;
+    vz-fade 150ms backwards,
+    vz-spin 800ms linear infinite;
   @media (prefers-reduced-motion: reduce) {
-    animation: ow-fade 150ms backwards;
+    animation: vz-fade 150ms backwards;
   }
 }
 
 /* Fades in once mounted */
 :where([data-ow-embed][data-ready]) {
   opacity: 1;
-  animation: ow-fade 400ms ease-out backwards;
+  animation: vz-fade 400ms ease-out backwards;
 }
 
-:where([data-ow-embed]) .ow-nowrap {
+:where([data-ow-embed]) .vz-nowrap {
   white-space: nowrap;
 }
 
-@keyframes ow-fade {
+/* Small caps label, same as the site's */
+:where([data-ow-embed]) .vz-label {
+  font-family: var(--ow-font-mono);
+  font-size: var(--ow-text-xs);
+  font-weight: var(--ow-weight-medium);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ow-theme-muted);
+}
+
+@keyframes vz-fade {
   from {
     opacity: 0;
   }
 }
 
-@keyframes ow-spin {
+@keyframes vz-spin {
   to {
     rotate: 1turn;
   }
 }
 
-@keyframes ow-rise {
+@keyframes vz-rise {
   from {
     translate: 0 0.5rem;
   }

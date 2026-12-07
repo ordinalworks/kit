@@ -43,8 +43,8 @@ export function place(x: number, y: number, tip: Size, viewport: Size) {
 
 export function tooltip({ area, keyOf, fill, graphic, onChange }: TooltipOptions): Tooltip {
   const tip = document.createElement("div")
-  tip.className = "ow-tip"
-  tip.id = `ow-tip-${(count += 1)}`
+  tip.className = "vz-tip"
+  tip.id = `vz-tip-${(count += 1)}`
   tip.dataset.owTip = graphic
   tip.setAttribute("role", "tooltip")
   tip.hidden = true

@@ -6,6 +6,8 @@ Shared helpers for [Ordinal Works](https://ordinal.works) projects.
 pnpm add @ordinalworks/kit
 ```
 
+Names inside embeds use `vz-`, for classes, local custom properties, keyframes and the container. The site uses `ow-`, so its styles never reach into an embed. Shared tokens (`--ow-theme-*`, `--ow-font-*`, `--ow-text-*`, palette) and `data-ow-*` attributes keep `ow`.
+
 ### Tooltip
 
 ```ts
@@ -31,7 +33,7 @@ Calls `mount(root)` for each `[data-ow-embed="who-profits"]` container and shows
 import "@ordinalworks/kit/embed.css"
 ```
 
-Base embed styles: an `ow-embed` container, grid layout, site font and colours, a fade in on `data-ready`, `ow-fade` and `ow-rise` keyframes and `.ow-nowrap`.
+Base embed styles: a `vz-embed` container, grid layout, site font and colours, a fade in on `data-ready`, `vz-fade` and `vz-rise` keyframes, `.vz-nowrap` and `.vz-label`.
 
 ### Controls
 

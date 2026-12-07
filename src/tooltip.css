@@ -1,13 +1,13 @@
 /* Tooltip frame. Content styles belong to each graphic, scoped by [data-ow-tip] */
-.ow-tip {
+.vz-tip {
   position: fixed;
   z-index: 2;
   box-sizing: border-box;
   width: max-content;
   max-width: min(18rem, calc(100vw - 1rem));
-  --ow-tip-pad-block: 0.75rem;
-  --ow-tip-pad-inline: 0.875rem;
-  padding: var(--ow-tip-pad-block) var(--ow-tip-pad-inline);
+  --vz-tip-pad-block: 0.75rem;
+  --vz-tip-pad-inline: 0.875rem;
+  padding: var(--vz-tip-pad-block) var(--vz-tip-pad-inline);
   border: 1px solid var(--ow-theme-rule);
   border-radius: 0.375rem;
   background: var(--ow-theme-raised);
@@ -24,7 +24,7 @@
 
   /* Keylines run the full width, through the padding */
   hr {
-    margin: 0.5rem calc(-1 * var(--ow-tip-pad-inline));
+    margin: 0.5rem calc(-1 * var(--vz-tip-pad-inline));
     border: 0;
     border-top: 1px solid var(--ow-theme-rule);
   }

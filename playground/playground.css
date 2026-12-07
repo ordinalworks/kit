@@ -41,7 +41,7 @@ main {
   gap: 0.75rem;
   justify-items: start;
 
-  .ow-slider,
+  .vz-slider,
   pre {
     justify-self: stretch;
   }
