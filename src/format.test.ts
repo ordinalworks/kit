@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { millions, pounds } from "./format.ts"
+import { millions, ordinal, pct, pounds } from "./format.ts"
 
 describe("pounds", () => {
   it("rounds to whole pounds with separators", () => {
@@ -34,5 +34,34 @@ describe("millions", () => {
 
   it("uses a minus sign", () => {
     expect(millions(-2_500)).toBe("−£2.5bn")
+  })
+})
+
+describe("pct", () => {
+  it("rounds to one decimal", () => {
+    expect(pct(0.12345)).toBe("12.3%")
+    expect(pct(1)).toBe("100.0%")
+  })
+
+  it("takes other precisions", () => {
+    expect(pct(0.12345, 2)).toBe("12.35%")
+  })
+})
+
+describe("ordinal", () => {
+  it("adds the right suffix", () => {
+    expect([1, 2, 3, 4, 11, 12, 13, 21, 22, 101, 111].map(ordinal)).toEqual([
+      "1st",
+      "2nd",
+      "3rd",
+      "4th",
+      "11th",
+      "12th",
+      "13th",
+      "21st",
+      "22nd",
+      "101st",
+      "111th",
+    ])
   })
 })

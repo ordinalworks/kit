@@ -27,7 +27,12 @@ import { embed } from "@ordinalworks/kit/embed"
 embed("who-profits", mount)
 ```
 
-Calls `mount(root)` for each `[data-ow-embed="who-profits"]` container and shows a message if it fails. Also exports `reducedMotion()`.
+Calls `mount(root)` for each `[data-ow-embed="who-profits"]` container and shows a message if it fails. Also exports:
+
+- `html`, a template tag (`String.raw`) so HTML strings get highlighting and formatting
+- `loadData<T>(root)`, which fetches `data.json` from the folder www sets in `data-base`, or `/` on the dev server
+- `reorder(list, items, after)`, for charts that sort by sliding rows with CSS. Once the slide has run (`after` ms) it moves the items in the page to match, so Tab follows the screen. Moving them straight away cancels the transitions
+- `reducedMotion()`
 
 ```ts
 import "@ordinalworks/kit/embed.css"
@@ -38,11 +43,12 @@ Base embed styles: a `vz-embed` container, grid layout, site font and colours, a
 ### Controls
 
 ```ts
-import { slider, uid } from "@ordinalworks/kit/controls"
+import { options, slider, uid } from "@ordinalworks/kit/controls"
 import "@ordinalworks/kit/controls.css"
 
 const update = slider(input) // keeps the filled track in step; call update() after setting the value in code
 const id = uid("sort") // vz-sort-1, unique on the page
+options({ from: "Bug introduced", to: "Made public" }) // <option> tags
 ```
 
 Labels are explicit, with `for` and `id`, since voice control does not pick up wrapped labels. `uid()` keeps ids unique when an embed mounts twice:
@@ -72,10 +78,12 @@ The colour palette and site tokens (colours, type sizes, weights, easing, layout
 ### Format
 
 ```ts
-import { millions, pounds } from "@ordinalworks/kit/format"
+import { millions, ordinal, pct, pounds } from "@ordinalworks/kit/format"
 
 pounds(225000) // £225,000
 millions(118420) // £118.4bn, from £m
+pct(0.1234) // 12.3%, for CSS
+ordinal(22) // 22nd
 ```
 
 ### Bars

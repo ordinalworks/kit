@@ -36,3 +36,14 @@ function millionsFormat(size: number, aligned: boolean) {
   if (size >= 1000) return aligned ? BN_ALIGNED : BN
   return size < 10 ? SMALL : WHOLE
 }
+
+/** A share as a CSS percentage, rounded: 0.1234 to 12.3% */
+export const pct = (share: number, digits = 1) => `${(share * 100).toFixed(digits)}%`
+
+const SUFFIXES = ["th", "st", "nd", "rd"]
+
+/** 1st, 2nd, 3rd, 4th, 11th, 21st */
+export function ordinal(n: number) {
+  const tens = n % 100
+  return n + (SUFFIXES[(tens - 20) % 10] ?? SUFFIXES[tens] ?? SUFFIXES[0])
+}

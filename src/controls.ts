@@ -3,6 +3,12 @@ let count = 0
 /** A page-unique id, for label for= and aria links. Safe when an embed mounts twice */
 export const uid = (name: string) => `vz-${name}-${(count += 1)}`
 
+/** Option tags from { value: label } */
+export const options = (choices: Record<string, string>) =>
+  Object.entries(choices)
+    .map(([value, label]) => `<option value="${value}">${label}</option>`)
+    .join("")
+
 export function slider(input: HTMLInputElement) {
   const update = () => {
     const min = Number(input.min || 0)
