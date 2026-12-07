@@ -38,10 +38,24 @@ Base embed styles: a `vz-embed` container, grid layout, site font and colours, a
 ### Controls
 
 ```ts
-import { slider } from "@ordinalworks/kit/controls"
+import { slider, uid } from "@ordinalworks/kit/controls"
 import "@ordinalworks/kit/controls.css"
 
 const update = slider(input) // keeps the filled track in step; call update() after setting the value in code
+const id = uid("sort") // vz-sort-1, unique on the page
+```
+
+Labels are explicit, with `for` and `id`, since voice control does not pick up wrapped labels. `uid()` keeps ids unique when an embed mounts twice:
+
+```html
+<div class="vz-select">
+  <label class="vz-label" for="${id}">Sort by</label>
+  <span class="vz-select-box"
+    ><select id="${id}" name="sort">
+      …
+    </select></span
+  >
+</div>
 ```
 
 Markup for each control is in the playground.

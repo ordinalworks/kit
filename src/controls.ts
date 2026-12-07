@@ -1,3 +1,8 @@
+let count = 0
+
+/** A page-unique id, for label for= and aria links. Safe when an embed mounts twice */
+export const uid = (name: string) => `vz-${name}-${(count += 1)}`
+
 export function slider(input: HTMLInputElement) {
   const update = () => {
     const min = Number(input.min || 0)
