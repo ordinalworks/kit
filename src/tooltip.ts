@@ -26,14 +26,22 @@ interface Size {
 const GAP = 12
 const EDGE = 8
 const CLOSE_SCROLL = 24
+/** Narrower viewports centre the tip across the width */
+const CENTRE_UNDER = 576
 /** Grace period before closing in ms */
 const CLOSE_DELAY = 150
 
 let count = 0
 
+/** Left edge beside the point, flipped near the right edge. Centred on narrow viewports */
+function leftOf(x: number, tip: Size, viewport: Size) {
+  if (viewport.width < CENTRE_UNDER) return (viewport.width - tip.width) / 2
+  return x + GAP + tip.width > viewport.width - EDGE ? x - GAP - tip.width : x + GAP
+}
+
 /** Beside a point, flipped and clamped to stay inside viewport, in whole px */
 export function place(x: number, y: number, tip: Size, viewport: Size) {
-  const left = x + GAP + tip.width > viewport.width - EDGE ? x - GAP - tip.width : x + GAP
+  const left = leftOf(x, tip, viewport)
   const top = y + GAP + tip.height > viewport.height - EDGE ? y - GAP - tip.height : y + GAP
   return {
     left: Math.round(Math.max(EDGE, Math.min(left, viewport.width - EDGE - tip.width))),

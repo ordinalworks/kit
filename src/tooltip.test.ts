@@ -17,8 +17,12 @@ describe("place", () => {
     expect(place(100, 750, TIP, VIEWPORT).top).toBe(638)
   })
 
-  it("stays inside a viewport narrower than the gap allows", () => {
-    expect(place(150, 100, TIP, { width: 300, height: 800 }).left).toBe(8)
+  it("centres across a narrow viewport", () => {
+    expect(place(30, 100, TIP, { width: 390, height: 800 }).left).toBe(95)
+  })
+
+  it("stays inside a viewport narrower than the tip", () => {
+    expect(place(30, 100, TIP, { width: 180, height: 800 }).left).toBe(8)
   })
 
   it("rounds to whole pixels", () => {

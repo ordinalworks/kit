@@ -18,6 +18,8 @@
   --ow-brand: oklch(68.7% 0.274 343.7);
   /* Deeper brand pink for text on light, #ca1b98 */
   --ow-brand-deep: oklch(57% 0.23 343.7);
+  /* Softer brand pink for text on dark */
+  --ow-brand-soft: oklch(78% 0.16 343.7);
 
   --ow-orange-50: #fff5f1;
   --ow-orange-100: #fee6db;
@@ -37,7 +39,7 @@
   --ow-theme-ink: light-dark(var(--ow-neutral-900), var(--ow-neutral-100));
   --ow-theme-muted: light-dark(var(--ow-neutral-600), var(--ow-neutral-400));
   --ow-theme-rule: light-dark(var(--ow-neutral-200), var(--ow-neutral-800));
-  --ow-theme-accent: light-dark(var(--ow-brand-deep), var(--ow-brand));
+  --ow-theme-accent: light-dark(var(--ow-brand-deep), var(--ow-brand-soft));
   --ow-gradient: linear-gradient(in oklch 45deg, var(--ow-fuchsia-500), var(--ow-amber-500));
 
   /* Type sizes */
