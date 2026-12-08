@@ -1,6 +1,8 @@
 /* Tooltip frame. Content styles belong to each graphic, scoped by [data-ow-tip] */
 .vz-tip {
   position: fixed;
+  top: 0;
+  left: 0;
   z-index: 2;
   box-sizing: border-box;
   width: max-content;

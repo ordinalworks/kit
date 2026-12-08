@@ -20,4 +20,8 @@ describe("place", () => {
   it("stays inside a viewport narrower than the gap allows", () => {
     expect(place(150, 100, TIP, { width: 300, height: 800 }).left).toBe(8)
   })
+
+  it("rounds to whole pixels", () => {
+    expect(place(100.453, 100.6, TIP, VIEWPORT)).toEqual({ left: 112, top: 113 })
+  })
 })

@@ -31,13 +31,13 @@ const CLOSE_DELAY = 150
 
 let count = 0
 
-/** Beside a point, flipped and clamped to stay inside viewport */
+/** Beside a point, flipped and clamped to stay inside viewport, in whole px */
 export function place(x: number, y: number, tip: Size, viewport: Size) {
   const left = x + GAP + tip.width > viewport.width - EDGE ? x - GAP - tip.width : x + GAP
   const top = y + GAP + tip.height > viewport.height - EDGE ? y - GAP - tip.height : y + GAP
   return {
-    left: Math.max(EDGE, Math.min(left, viewport.width - EDGE - tip.width)),
-    top: Math.max(EDGE, Math.min(top, viewport.height - EDGE - tip.height)),
+    left: Math.round(Math.max(EDGE, Math.min(left, viewport.width - EDGE - tip.width))),
+    top: Math.round(Math.max(EDGE, Math.min(top, viewport.height - EDGE - tip.height))),
   }
 }
 
@@ -65,8 +65,8 @@ export function tooltip({ area, keyOf, fill, graphic, onChange }: TooltipOptions
       { width: tip.offsetWidth, height: tip.offsetHeight },
       { width: document.documentElement.clientWidth, height: innerHeight }
     )
-    tip.style.left = `${left}px`
-    tip.style.top = `${top}px`
+    // Moved as a layer, without layout
+    tip.style.translate = `${left}px ${top}px`
   }
 
   let closing = 0
