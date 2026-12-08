@@ -38,15 +38,17 @@ const STEPS: Record<string, "next" | "previous" | "first" | "last"> = {
  * One Tab stop for a list of items, with arrow keys, Home and End moving through them in the
  * order they are shown (a roving tabindex). Items never move in the page, so their CSS
  * transitions and animations are left alone. `shown` returns the visible items in screen order.
- * Call refresh() after a re-sort or when items are added, removed or hidden
+ * Call refresh() after a re-sort or when items are added, removed or hidden: Tab then lands on
+ * the top item again, unless focus is in the list
  */
 export function rovingFocus(list: HTMLElement, shown: () => HTMLElement[]) {
-  /** The item Tab lands on: the last one focused, or the first shown */
+  /** The item Tab lands on: the first shown, or the one focused while focus is in the list */
   let current: HTMLElement | null = null
 
   function refresh() {
     const items = shown()
-    if (!current || !items.includes(current)) current = items[0] ?? null
+    const inside = list.contains(document.activeElement)
+    if (!inside || !current || !items.includes(current)) current = items[0] ?? null
     for (const child of list.children)
       if (child instanceof HTMLElement) child.tabIndex = child === current ? 0 : -1
   }

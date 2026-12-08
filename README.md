@@ -31,7 +31,7 @@ Calls `mount(root)` for each `[data-ow-embed="who-profits"]` container and shows
 
 - `html`, a template tag (`String.raw`) so HTML strings get highlighting and formatting
 - `loadData<T>(root)`, which fetches `data.json` from the folder www sets in `data-base`, or `/` on the dev server
-- `rovingFocus(list, shown)`, for charts with many focusable rows. The chart is one Tab stop; arrow keys, Home and End move through the rows in the order shown. Rows never move in the page, which would replay their animations. Call `refresh()` after a re-sort
+- `rovingFocus(list, shown)`, for charts with many focusable rows. The chart is one Tab stop; arrow keys, Home and End move through the rows in the order shown. Rows never move in the page, which would replay their animations. Call `refresh()` after a re-sort, which puts the Tab stop back on the top row
 - `reducedMotion()`
 
 ```ts
